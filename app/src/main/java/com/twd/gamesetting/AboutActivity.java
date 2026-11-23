@@ -153,14 +153,31 @@ public class AboutActivity extends AppCompatActivity {
     }
 
     public static void startFactoryDefault(Context context) throws Exception {
+        final String TAG = "FactoryResetDebug"; // 定义日志 TAG 方便过滤
+        Log.d(TAG, "准备发送广播: Action = android.intent.action.FACTORY_RESET, Package = android");
+
+        Log.d(TAG, "开始执行 startFactoryDefault 方法");
         if (Build.VERSION.SDK_INT < 26) {
-            context.sendBroadcast(new Intent("android.intent.action.MASTER_CLEAR"));
-        } else {
-            Intent intent = new Intent("android.intent.action.FACTORY_RESET");
-            intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
-            intent.setPackage("android");
+            Log.d(TAG, "当前 SDK 版本: " + Build.VERSION.SDK_INT + " (< 26)，走旧版分支");
+            Intent intent = new Intent("android.intent.action.MASTER_CLEAR");
+            Log.d(TAG, "准备发送广播: Action = android.intent.action.MASTER_CLEAR");
+
             context.sendBroadcast(intent);
+            Log.d(TAG, "旧版恢复出厂广播发送完毕 (已调用 sendBroadcast)");
+        } else {
+            // --- 分支 2: Android 8.0 及以上 ---
+            Log.d(TAG, "当前 SDK 版本: " + Build.VERSION.SDK_INT + " (>= 26)，走新版分支");
+            Intent intent = new Intent("android.intent.action.FACTORY_RESET");
+            // 设置前台接收器标志 (通常用于需要权限的操作)
+            intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
+            Log.d(TAG, "准备发送广播: Action = android.intent.action.MASTER_CLEAR");
+            // 限制接收方为 android 系统包，防止被其他 App 拦截
+            intent.setPackage("android");
+            Log.d(TAG, "准备发送广播: Action = android.intent.action.FACTORY_RESET, Package = android");
+            context.sendBroadcast(intent);
+
         }
+        Log.d(TAG, "startFactoryDefault 方法执行结束");
     }
 
     @Override
@@ -184,7 +201,12 @@ public class AboutActivity extends AppCompatActivity {
             hasTriggered = false;
         }
         lastKeyTime = now;
-
+        if (!hasTriggered && keySequence.toString().equals(TRIGGER_SEQUENCE)) {
+            hasTriggered = true;
+            keySequence.setLength(0);
+            openTargetApp();
+            return true; // 消费掉这次返回键，避免退出 Activity
+        }
         // 2. 追加当前按键
         keySequence.append(token);
 
@@ -203,7 +225,6 @@ public class AboutActivity extends AppCompatActivity {
             openTargetApp();
             return true; // 消费掉这次返回键，避免退出 Activity
         }
-
         return super.onKeyDown(keyCode, event);
     }
 
