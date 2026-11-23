@@ -139,4 +139,5 @@
     <string name="time_zone_Fiji">斐济</string>
     <string name="time_zone_Tongatapu">东加塔布</string>
     <string name="time_zone_Madrid">西班牙马德里</string>
+    <string name="time_desktop_display_title">主屏幕时间显示</string>
 </resources>

@@ -139,4 +139,5 @@
     <string name="time_zone_Fiji">Fidžis</string>
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madridas</string>
+    <string name="time_desktop_display_title">Pagrindinis ekranas Laiko rodyklė</string>
 </resources>

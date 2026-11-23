@@ -139,4 +139,5 @@
     <string name="time_zone_Fiji">フィジー</string>
     <string name="time_zone_Tongatapu">トンタプー島</string>
     <string name="time_zone_Madrid">マドリード</string>
+    <string name="time_desktop_display_title">ホーム画面 時間表示</string>
 </resources>

@@ -219,4 +219,44 @@
             android:textColor="@drawable/text_color_selector"
             android:text="GMT +8:00000000000000"/>
     </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_time_display_item"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/item_height"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="@dimen/index_ll_marginTop"
+        android:background="@drawable/bg_option_selector"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:clickable="true"
+        android:gravity="center_vertical"
+        android:paddingStart="36dp"
+        android:paddingEnd="36dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_time_display_title"
+            android:duplicateParentState="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/time_desktop_display_title"
+            android:textColor="@drawable/text_color_selector"
+            android:textSize="26sp"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <TextView
+            android:duplicateParentState="true"
+            android:id="@+id/tv_time_display_summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="26sp"
+            android:textColor="@drawable/text_color_selector"
+            android:text="开启"/>
+    </LinearLayout>
 </LinearLayout>

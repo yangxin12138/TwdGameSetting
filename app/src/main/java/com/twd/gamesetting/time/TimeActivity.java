@@ -25,6 +25,7 @@ import com.twd.gamesetting.interfaces.DateSelectedInterface;
 import com.twd.gamesetting.interfaces.OnTimeZoneSelectedListener;
 import com.twd.gamesetting.interfaces.TimeSelectedInterface;
 import com.twd.gamesetting.utils.DateTimeUtils;
+import com.twd.gamesetting.utils.SettingsKeys;
 
 import android.text.format.DateFormat;
 import java.text.ParseException;
@@ -64,6 +65,10 @@ public class TimeActivity extends AppCompatActivity implements View.OnClickListe
     private Handler timerHandler = new Handler();
     private String switch_on;
     private String switch_off;
+
+    private LinearLayout LL_time_display_item;
+    private TextView tv_time_display_summary;
+    private boolean mIsDesktopTimeDisplayEnabled = true;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -86,6 +91,7 @@ public class TimeActivity extends AppCompatActivity implements View.OnClickListe
         LL_date_item = findViewById(R.id.ll_date_item);
         LL_time_zone = findViewById(R.id.ll_time_zone_item);
         LL_24Hours_item = findViewById(R.id.ll_24Hours_item);
+        LL_time_display_item = findViewById(R.id.ll_time_display_item);
 
         tv_time_title = findViewById(R.id.tv_time_title);
         tv_date_title = findViewById(R.id.tv_date_title);
@@ -95,6 +101,7 @@ public class TimeActivity extends AppCompatActivity implements View.OnClickListe
         tv_date_summary = findViewById(R.id.tv_date_summary);
         tv_timeZone_summary = findViewById(R.id.tv_time_zone_summary);
         tv_24Hours_summary = findViewById(R.id.tv_24Hours_summary);
+        tv_time_display_summary = findViewById(R.id.tv_time_display_summary);
 
         tv_autoTime.setText( mIsNetworkTimeEnabled ? switch_on : switch_off);
         tv_24Hours_summary.setText(mIs24HoursEnabled ? switch_on : switch_off);
@@ -103,6 +110,9 @@ public class TimeActivity extends AppCompatActivity implements View.OnClickListe
         LL_date_item.setOnClickListener(this);
         LL_time_zone.setOnClickListener(this);
         LL_24Hours_item.setOnClickListener(this);
+        mIsDesktopTimeDisplayEnabled = isDesktopTimeDisplayEnabled();
+        tv_time_display_summary.setText(mIsDesktopTimeDisplayEnabled ? switch_on : switch_off);
+        LL_time_display_item.setOnClickListener(this);
 
         LL_autoTime.requestFocus();
         refreshSwitch(mIsNetworkTimeEnabled);
@@ -130,6 +140,10 @@ public class TimeActivity extends AppCompatActivity implements View.OnClickListe
             mIs24HoursEnabled = !mIs24HoursEnabled;
             tv_24Hours_summary.setText(mIs24HoursEnabled ? switch_on : switch_off);
             setUse24HoursTime(mIs24HoursEnabled);
+        }else if (v.getId() == R.id.ll_time_display_item) {
+            mIsDesktopTimeDisplayEnabled = !mIsDesktopTimeDisplayEnabled;
+            tv_time_display_summary.setText(mIsDesktopTimeDisplayEnabled ? switch_on : switch_off);
+            setDesktopTimeDisplay(mIsDesktopTimeDisplayEnabled);
         }
     }
     private void showTimeDialog(){
@@ -338,7 +352,33 @@ public class TimeActivity extends AppCompatActivity implements View.OnClickListe
         filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         registerReceiver(mTimeChangeReceiver, filter);
     }
+    /** 读取桌面时间显示开关（默认关闭） */
+    private boolean isDesktopTimeDisplayEnabled() {
+        try {
+            return Settings.Global.getInt(getContentResolver(),
+                    SettingsKeys.KEY_DESKTOP_TIME_DISPLAY, 0) == 1;
+        } catch (Exception e) {
+            Log.e(TAG, "读取桌面时间显示开关失败", e);
+            return false;
+        }
+    }
 
+    /** 设置桌面时间显示开关，并广播通知桌面 Launcher 刷新 */
+    private void setDesktopTimeDisplay(boolean enabled) {
+        try {
+            Settings.Global.putInt(getContentResolver(),
+                    SettingsKeys.KEY_DESKTOP_TIME_DISPLAY, enabled ? 1 : 0);
+            Log.i(TAG, "setDesktopTimeDisplay: 桌面时间显示 " + (enabled ? "开启" : "关闭"));
+
+            // 可选：发广播，让桌面立即刷新（不需等下次 onResume）
+            Intent intent = new Intent(SettingsKeys.ACTION_DESKTOP_TIME_DISPLAY_CHANGED);
+            intent.putExtra(SettingsKeys.EXTRA_ENABLED, enabled);
+            intent.setPackage("com.twd.twdgamelauncher"); // 指定目标 App
+            sendBroadcast(intent);
+        } catch (Exception e) {
+            Log.e(TAG, "设置桌面时间显示开关失败", e);
+        }
+    }
     // ========== 恢复手动设置的时间（拦截系统同步后调用） ==========
     private void resetToManualTime() {
         AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);

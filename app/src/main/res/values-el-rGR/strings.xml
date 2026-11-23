@@ -139,4 +139,5 @@
     <string name="time_zone_Fiji">Φίτζι</string>
     <string name="time_zone_Tongatapu">Τονγκατάπου</string>
     <string name="time_zone_Madrid">Μαδρίτη</string>
+    <string name="time_desktop_display_title">Εμφάνιση ώρας στην κύρια οθόνη</string>
 </resources>

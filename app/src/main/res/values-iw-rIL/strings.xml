@@ -139,4 +139,5 @@
     <string name="time_zone_Fiji">פיג\'י</string>
     <string name="time_zone_Tongatapu">טונגטפו</string>
     <string name="time_zone_Madrid">מדריד</string>
+    <string name="time_desktop_display_title">תצוגת זמן במסך הבית</string>
 </resources>

@@ -139,4 +139,5 @@
     <string name="time_zone_Fiji">Fidzsi</string>
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madrid</string>
+    <string name="time_desktop_display_title">Főképernyő időjelzés</string>
 </resources>

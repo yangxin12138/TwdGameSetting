@@ -139,4 +139,5 @@
     <string name="time_zone_Fiji">피지</string>
     <string name="time_zone_Tongatapu">통가타푸</string>
     <string name="time_zone_Madrid">마드리드</string>
+    <string name="time_desktop_display_title">메인 화면 시간 표시</string>
 </resources>

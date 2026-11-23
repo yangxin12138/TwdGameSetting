@@ -139,4 +139,5 @@
     <string name="time_zone_Fiji">فیجی</string>
     <string name="time_zone_Tongatapu">تونگاتاپو</string>
     <string name="time_zone_Madrid">مادرید</string>
+    <string name="time_desktop_display_title">صفحه اصلی نمایش زمان</string>
 </resources>
