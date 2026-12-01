@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 选中/聚焦：纯色 bg_focus -->
+    <item android:state_selected="true" android:drawable="@color/bg_focus"/>
+    <!-- 默认：纯色 bg_normal -->
+    <item android:drawable="@color/bg_normal"/>
+</selector>

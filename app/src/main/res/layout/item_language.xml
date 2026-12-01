@@ -5,7 +5,7 @@
     android:layout_height="80dp"
     android:gravity="center_vertical"
     android:paddingHorizontal="30dp"
-    android:background="@drawable/bg_option_selector"
+    android:background="@drawable/bg_item_focus_selector"
     android:orientation="horizontal">
 
     <!-- 语言名称 -->
@@ -17,7 +17,7 @@
         android:textSize="24sp"
         android:text="中文"
         android:gravity="center"
-        android:textColor="@drawable/text_color_selector"
+        android:textColor="@color/text_color_focus_selector"
         android:layout_height="wrap_content"/>
 
     <!-- 选中勾（默认隐藏） -->
