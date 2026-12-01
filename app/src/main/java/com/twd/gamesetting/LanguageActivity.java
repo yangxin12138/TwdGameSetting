@@ -40,14 +40,13 @@ public class LanguageActivity extends AppCompatActivity {
     ListView listView;
     private final Context context = this;
     LanguageItemAdapter languageItemAdapter;
-    private SoundHelper soundHelper;
     private long lastFocusSoundTime = 0;
+    private View lastSelectedView = null;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_language);
         listView = findViewById(R.id.list_language);
-        soundHelper = SoundHelper.getInstance(this);
 
 
         Locale currentLocale = getResources().getConfiguration().locale;
@@ -130,10 +129,14 @@ public class LanguageActivity extends AppCompatActivity {
         listView.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                languageItemAdapter.setFocusedItem(position);
+                for (int i = 0; i < parent.getChildCount(); i++) {
+                    View child = parent.getChildAt(i);
+                    int childPos = parent.getPositionForView(child);
+                    child.setSelected(childPos == position);
+                }
                 long now = System.currentTimeMillis();
-                if(now - lastFocusSoundTime > 120){
-                    //soundHelper.playSelect();
+                if (now - lastFocusSoundTime > 120) {
+                    // soundHelper.playSelect();
                     lastFocusSoundTime = now;
                 }
             }
@@ -170,36 +173,19 @@ public class LanguageActivity extends AppCompatActivity {
             ImageView ivCheck = itemView.findViewById(R.id.iv_check);
 
             LanguageBean languageBean = getItem(position);
-            if (languageBean != null){
+            if (languageBean != null) {
                 tvName.setText(languageBean.getLanguageName());
-                isSelected = languageBean.isSelect();
-                if (isSelected){
-                    ivCheck.setVisibility(View.VISIBLE); // 显示勾
+                tvName.setTextColor(ContextCompat.getColor(context, R.color.tv_normal));
+                if (languageBean.isSelect()) {
+                    ivCheck.setVisibility(View.VISIBLE);
                     ivCheck.setImageResource(R.drawable.ic_check_normal);
-                }else {
-                    ivCheck.setVisibility(View.INVISIBLE); // 隐藏勾
-                    ivCheck.setImageResource(R.drawable.ic_check_normal);
+                } else {
+                    ivCheck.setVisibility(View.INVISIBLE);
+                    ivCheck.setImageResource(R.drawable.unselected);
                 }
             }
 
-            //设置聚焦效果
-            if (position == focusedItem){
-                itemView.setBackgroundResource(R.drawable.bg_gradient_focus_red);
-                tvName.setTextColor(ContextCompat.getColor(context,R.color.tv_normal));
-                if (languageBean.isSelect()){
-                    ivCheck.setImageResource(R.drawable.ic_check_normal);
-                }else {
-                    ivCheck.setImageResource(R.drawable.unselected);
-                }
-            }else {
-                itemView.setBackgroundResource(R.drawable.bg_gradient_normal);
-                tvName.setTextColor(ContextCompat.getColor(context,R.color.tv_normal));
-                if (languageBean.isSelect()){
-                    ivCheck.setImageResource(R.drawable.ic_check_normal);
-                }else {
-                    ivCheck.setImageResource(R.drawable.unselected);
-                }
-            }
+            itemView.setSelected(position == listView.getSelectedItemPosition());
             return itemView;
         }
     }
