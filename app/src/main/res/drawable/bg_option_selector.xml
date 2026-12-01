@@ -3,5 +3,7 @@
 
     <item android:state_selected="true"
         android:drawable="@drawable/bg_gradient_focus_red"/>
+    <item android:state_focused="true"
+        android:drawable="@drawable/bg_gradient_focus_red"/>
     <item android:drawable="@drawable/bg_gradient_normal"/>
 </selector>

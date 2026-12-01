@@ -60,7 +60,11 @@ public class TimeZoneActivity extends AppCompatActivity {
         listView.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                timeZoneItemAdapter.setFocusedItem(position);
+                for (int i = 0; i < parent.getChildCount(); i++) {
+                    View child = parent.getChildAt(i);
+                    int childPos = parent.getPositionForView(child);
+                    child.setSelected(childPos == position);
+                }
             }
 
             @Override
@@ -183,25 +187,9 @@ public class TimeZoneActivity extends AppCompatActivity {
                 }
             }
 
-            if (position == focusedItem){
-                itemView.setBackgroundResource(R.drawable.bg_gradient_focus_red);
-                tvTimeName.setTextColor(ContextCompat.getColor(context,R.color.tv_normal));
-                tvTimeGMT.setTextColor(ContextCompat.getColor(context,R.color.tv_normal));
-                if (timeZoneBean.isSelect()){
-                    ivCheck.setImageResource(R.drawable.ic_check_normal);
-                }else {
-                    ivCheck.setImageResource(R.drawable.unselected);
-                }
-            }else {
-                itemView.setBackgroundResource(R.drawable.bg_gradient_normal);
-                tvTimeName.setTextColor(ContextCompat.getColor(context,R.color.tv_normal));
-                tvTimeGMT.setTextColor(ContextCompat.getColor(context,R.color.tv_normal));
-                if (timeZoneBean.isSelect()){
-                    ivCheck.setImageResource(R.drawable.ic_check_normal);
-                }else {
-                    ivCheck.setImageResource(R.drawable.unselected);
-                }
-            }
+            tvTimeName.setTextColor(ContextCompat.getColor(context, R.color.tv_normal));
+            tvTimeGMT.setTextColor(ContextCompat.getColor(context, R.color.tv_normal));
+            itemView.setSelected(position == listView.getSelectedItemPosition());
             return itemView;
         }
     }

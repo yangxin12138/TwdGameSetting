@@ -201,9 +201,6 @@ public class MainActivity extends AppCompatActivity {
         // 若需要动态处理，需要遍历 items 更改 visible 并重建列表。
     }
 
-    // ==========================================
-    // 副标题更新方法
-    // ==========================================
 
     private void updateLanguageSubTitle() {
         Locale currentLocale = getResources().getConfiguration().locale;

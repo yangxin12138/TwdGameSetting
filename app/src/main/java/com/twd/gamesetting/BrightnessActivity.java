@@ -79,7 +79,11 @@ public class BrightnessActivity extends AppCompatActivity {
         lvBrightness.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                adapter.setFocusedItem(position);
+                for (int i = 0; i < parent.getChildCount(); i++) {
+                    View child = parent.getChildAt(i);
+                    int childPos = parent.getPositionForView(child);
+                    child.setSelected(childPos == position);
+                }
             }
 
             @Override
@@ -143,14 +147,9 @@ public class BrightnessActivity extends AppCompatActivity {
 
             TextView tvName = itemView.findViewById(R.id.tv_name);
             tvName.setText(getItem(position));
+            tvName.setTextColor(context.getResources().getColor(R.color.tv_normal));
 
-            if (position == focusedItem) {
-                itemView.setBackgroundResource(R.drawable.bg_gradient_focus_red);
-                tvName.setTextColor(context.getResources().getColor(R.color.tv_normal));
-            } else {
-                itemView.setBackgroundResource(R.drawable.bg_gradient_normal);
-                tvName.setTextColor(context.getResources().getColor(R.color.tv_normal));
-            }
+            itemView.setSelected(position == lvBrightness.getSelectedItemPosition());
 
             return itemView;
         }
