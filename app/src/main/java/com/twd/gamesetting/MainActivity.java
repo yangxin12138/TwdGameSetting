@@ -141,7 +141,6 @@ public class MainActivity extends AppCompatActivity {
         if (SystemUtils.getProperty("ro.sys.joystick.led", "0").equals("1")) {
             items.add(new SettingItem(SettingItem.TYPE_NORMAL, R.string.light, ACTION_LIGHT));
         }
-        items.add(new SettingItem(SettingItem.TYPE_NORMAL, R.string.light, ACTION_LIGHT));
         items.add(new SettingItem(SettingItem.TYPE_NORMAL, R.string.time_setting,   ACTION_TIME));
         items.add(new SettingItem(SettingItem.TYPE_NORMAL, R.string.index_About,    ACTION_ABOUT));
     }
