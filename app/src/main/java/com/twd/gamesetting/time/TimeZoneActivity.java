@@ -60,7 +60,11 @@ public class TimeZoneActivity extends AppCompatActivity {
         listView.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                timeZoneItemAdapter.setFocusedItem(position);
+                for (int i = 0; i < parent.getChildCount(); i++) {
+                    View child = parent.getChildAt(i);
+                    int childPos = parent.getPositionForView(child);
+                    child.setSelected(childPos == position);
+                }
             }
 
             @Override
@@ -182,26 +186,7 @@ public class TimeZoneActivity extends AppCompatActivity {
                     ivCheck.setVisibility(View.INVISIBLE);
                 }
             }
-
-            if (position == focusedItem){
-                itemView.setBackgroundResource(R.color.bg_focus);
-                tvTimeName.setTextColor(ContextCompat.getColor(context,R.color.tv_focus));
-                tvTimeGMT.setTextColor(ContextCompat.getColor(context,R.color.tv_focus));
-                if (timeZoneBean.isSelect()){
-                    ivCheck.setImageResource(R.drawable.ic_check_focus);
-                }else {
-                    ivCheck.setImageResource(R.drawable.unselected);
-                }
-            }else {
-                itemView.setBackgroundResource(R.color.bg_normal);
-                tvTimeName.setTextColor(ContextCompat.getColor(context,R.color.tv_normal));
-                tvTimeGMT.setTextColor(ContextCompat.getColor(context,R.color.tv_normal));
-                if (timeZoneBean.isSelect()){
-                    ivCheck.setImageResource(R.drawable.ic_check_normal);
-                }else {
-                    ivCheck.setImageResource(R.drawable.unselected);
-                }
-            }
+            itemView.setSelected(position == listView.getSelectedItemPosition());
             return itemView;
         }
     }
