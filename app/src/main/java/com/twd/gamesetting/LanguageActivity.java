@@ -57,6 +57,7 @@ public class LanguageActivity extends AppCompatActivity {
         languageBeans.clear();
         Map<String,String> languageMap = new HashMap<>();
         languageMap.put("zh_CN","简体中文");
+        languageMap.put("zh_TW","繁體中文");
         languageMap.put("en_US","English");
         languageMap.put("fr_FR","Français");
         languageMap.put("de_DE","Deutsch");
@@ -94,7 +95,7 @@ public class LanguageActivity extends AppCompatActivity {
         languageMap.put("ko_KR","한국어");
 
 
-        List<String> supportedLanguages = Arrays.asList("zh_CN","en_US","fr_FR","de_DE","es_ES","ru_RU","ja_JP","ko_KR","ar_SA"
+        List<String> supportedLanguages = Arrays.asList("zh_CN","zh_TW","en_US","fr_FR","de_DE","es_ES","ru_RU","ja_JP","ko_KR","ar_SA"
                 ,"bg_BG","cs_CZ","da_DK","el_GR","fa_IR","fi_FI","fil_PH","hi_IN","hr_HR","hu_HU","in_ID","it_IT","iw_IL","lt_LT","ms_MY","nb_NO","nl_NL","pl_PL","pt_PT","ro_RO","sk_SK","sl_SI","sv_SE","th_TH","tr_TR","uk_UA","vi_VN"
         );
         for (String language_sup : supportedLanguages){
