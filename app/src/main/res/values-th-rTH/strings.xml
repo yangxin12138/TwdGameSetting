@@ -10,6 +10,7 @@
     <string name="android_version">เวอร์ชัน Android</string>
     <string name="device_code">ชื่ออุปกรณ์</string>
     <string name="software_version">เวอร์ชันซอฟต์แวร์</string>
+    <string name="resolution">ความละเอียด</string>
     <string name="language_select">เลือกภาษา</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -139,4 +140,7 @@
     <string name="time_zone_Fiji">ฟิจิ</string>
     <string name="time_zone_Tongatapu">ตองกาตาปู</string>
     <string name="time_zone_Madrid">มาดริด</string>
+    <string name="game_version">เวอร์ชันเกม</string>
+    <string name="sys_version">เวอร์ชันระบบ</string>
+    <string name="displayid">Display Id</string>
 </resources>

@@ -5,6 +5,8 @@ import android.app.Dialog;
 import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -36,7 +38,10 @@ public class AboutActivity extends AppCompatActivity {
     private static final String TARGET_PACKAGE_NAME = "com.ty.actionspcbatest";
     // 目标 Activity 全类名
     private static final String TARGET_ACTIVITY_NAME = "com.ty.actionspcbatest.PcbaTestActivity";
-    private static final String TRIGGER_SEQUENCE = "UDLRB";
+    private static final String TRIGGER_SEQUENCE_PCBA   = "UDLRB";
+    private static final String TRIGGER_SEQUENCE_VERSION  = "UDLRS";
+    private static final int MAX_KEEP = Math.max(
+            TRIGGER_SEQUENCE_PCBA.length(), TRIGGER_SEQUENCE_VERSION.length());
     private boolean hasTriggered = false; // 防止重复触发
     private static final int MAX_SEQUENCE_LENGTH = 20; // 序列最大长度，避免无限增长
     private long lastKeyTime = 0L;
@@ -84,9 +89,22 @@ public class AboutActivity extends AppCompatActivity {
     /*
      * 获取软件版本*/
     private void setSoftwareNo(){
-        String softwareNo = SystemPropertiesUtils.getProperty("ro.twd.version","v1.0");
-        tv_software_version.setText(softwareNo);
-        Log.i(TAG, "setSoftwareNO: -----software = " + softwareNo);
+        String softwareNo = SystemPropertiesUtils.getProperty("ro.twd.version","V1.0.1_20261208");
+        String versionCode = String.valueOf(getGameVersionCode());
+        String result;
+        // 找最后一个下划线
+        int lastUnderline = softwareNo.lastIndexOf("_");
+
+        if (lastUnderline != -1) {
+            String prefix = softwareNo.substring(0, lastUnderline);
+            String datePart = softwareNo.substring(lastUnderline + 1);
+            result = prefix + "_G" + versionCode + "_" + datePart;
+        } else {
+            // 没有下划线的兜底，直接追加
+            result = softwareNo + "_G" + versionCode;
+        }
+        tv_software_version.setText(result);
+        Log.i(TAG, "setSoftwareNO: -----software = " + result);
     }
 
     /*
@@ -172,13 +190,14 @@ public class AboutActivity extends AppCompatActivity {
             case android.view.KeyEvent.KEYCODE_DPAD_LEFT:  token = "L"; break;
             case android.view.KeyEvent.KEYCODE_DPAD_RIGHT: token = "R"; break;
             case android.view.KeyEvent.KEYCODE_BACK:       token = "B"; break;
+            case KeyEvent.KEYCODE_BUTTON_START:            token = "S";break;
             default:
                 return super.onKeyDown(keyCode, event);
         }
 
         long now = System.currentTimeMillis();
 
-        // 1. 如果距离上次按键超过阈值，清空序列，重新开始
+
         if (now - lastKeyTime > KEY_INTERVAL_TIMEOUT) {
             keySequence.setLength(0);
             hasTriggered = false;
@@ -188,20 +207,27 @@ public class AboutActivity extends AppCompatActivity {
         // 2. 追加当前按键
         keySequence.append(token);
 
-        // 3. 防止序列无限增长（只保留最后 N 位）
-        if (keySequence.length() > TRIGGER_SEQUENCE.length()) {
-            keySequence.delete(0, keySequence.length() - TRIGGER_SEQUENCE.length());
-        }
 
-        Log.i(TAG, "onKeyDown: keySequence = " + keySequence
-                + ", interval = " + (now - lastKeyTime));
+        if (keySequence.length() > MAX_KEEP) {
+            keySequence.delete(0, keySequence.length() - MAX_KEEP);
+        }
+        String seq = keySequence.toString();
+        Log.i(TAG, "onKeyDown: keySequence = " + seq);
 
         // 4. 检查是否匹配触发序列
-        if (!hasTriggered && keySequence.toString().equals(TRIGGER_SEQUENCE)) {
-            hasTriggered = true;
-            keySequence.setLength(0);
-            openTargetApp();
-            return true; // 消费掉这次返回键，避免退出 Activity
+        if (!hasTriggered) {
+            if (seq.endsWith(TRIGGER_SEQUENCE_PCBA)) {
+                hasTriggered = true;
+                keySequence.setLength(0);
+                openTargetApp();            // 原有 PCBA
+                return true;
+            }
+            if (seq.endsWith(TRIGGER_SEQUENCE_VERSION)) {
+                hasTriggered = true;
+                keySequence.setLength(0);
+                openVersionCodeActivity();             // 新增界面
+                return true;
+            }
         }
 
         return super.onKeyDown(keyCode, event);
@@ -223,5 +249,29 @@ public class AboutActivity extends AppCompatActivity {
             Log.e(TAG, "openTargetApp: 启动失败", e);
             e.printStackTrace();
         }
+    }
+
+    private void openVersionCodeActivity() {
+        try {
+            Intent intent = new Intent(AboutActivity.this, VersionCodeActivity.class);
+            startActivity(intent);
+            Log.i(TAG, "openVersionCodeActivity: 已启动 VersionCodeActivity");
+        } catch (Exception e) {
+            Log.e(TAG, "openVersionCodeActivity: 启动失败", e);
+        }
+    }
+
+    private int getGameVersionCode() {
+        String packageName = "com.xugame.gameconsoleMenu";
+        int versionCode = 0;
+        try {
+            PackageManager pm = getPackageManager();
+            PackageInfo info = pm.getPackageInfo(packageName, 0);
+            versionCode = info.versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.e(TAG, "setGameNo: 未找到包 " + packageName, e);
+        }
+        Log.i(TAG, "setGameNo: versionCode = " + versionCode);
+        return versionCode;
     }
 }

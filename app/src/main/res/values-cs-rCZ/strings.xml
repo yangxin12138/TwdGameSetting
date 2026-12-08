@@ -10,6 +10,7 @@
     <string name="android_version">Verze Android</string>
     <string name="device_code">Název zařízení</string>
     <string name="software_version">Verze softwaru</string>
+    <string name="resolution">řešení</string>
     <string name="language_select">Výběr jazyka</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -139,4 +140,7 @@
     <string name="time_zone_Fiji">Fidži</string>
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madrid</string>
+    <string name="game_version">Verze hry</string>
+    <string name="sys_version">Verze systému</string>
+    <string name="displayid">Display Id</string>
 </resources>

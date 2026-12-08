@@ -25,6 +25,9 @@
         android:theme="@style/Theme.TwdGameSetting"
         tools:targetApi="31">
         <activity
+            android:name=".VersionCodeActivity"
+            android:exported="false" />
+        <activity
             android:name=".time.TimeZoneActivity"
             android:exported="false" />
         <activity

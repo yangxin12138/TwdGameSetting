@@ -8,6 +8,7 @@
     <string name="android_version">Версия Android</string>
     <string name="device_code">Имя устройства</string>
     <string name="software_version">Программное обеспечение</string>
+    <string name="resolution">Pазрешение</string>
     <string name="language_select">Выбор языка</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -139,4 +140,7 @@
     <string name="time_zone_Fiji">Фиджи</string>
     <string name="time_zone_Tongatapu">Тонгатапу</string>
     <string name="time_zone_Madrid">Мадрид</string>
+    <string name="game_version">Версия игры</string>
+    <string name="sys_version">Системная версия</string>
+    <string name="displayid">Display Id</string>
 </resources>

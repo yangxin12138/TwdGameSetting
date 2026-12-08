@@ -10,6 +10,7 @@
     <string name="android_version">إصدار أندرويد</string>
     <string name="device_code">اسم الجهاز</string>
     <string name="software_version">إصدار البرنامج</string>
+    <string name="resolution">القرار</string>
     <string name="language_select">اختيار اللغة</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -139,4 +140,7 @@
     <string name="time_zone_Fiji">فيجي</string>
     <string name="time_zone_Tongatapu">تونغاتابو</string>
     <string name="time_zone_Madrid">مدريد</string>
+    <string name="game_version">نسخة اللعبة</string>
+    <string name="sys_version">إصدار النظام</string>
+    <string name="displayid">Display Id</string>
 </resources>

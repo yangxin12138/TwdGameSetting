@@ -8,6 +8,7 @@
     <string name="android_version">Android 버전</string>
     <string name="device_code">디바이스 이름</string>
     <string name="software_version">소프트웨어 버전</string>
+    <string name="resolution">해상도</string>
     <string name="language_select">언어 선택</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -139,4 +140,7 @@
     <string name="time_zone_Fiji">피지</string>
     <string name="time_zone_Tongatapu">통가타푸</string>
     <string name="time_zone_Madrid">마드리드</string>
+    <string name="game_version">게임 버전</string>
+    <string name="sys_version">시스템 버전</string>
+    <string name="displayid">Display Id</string>
 </resources>

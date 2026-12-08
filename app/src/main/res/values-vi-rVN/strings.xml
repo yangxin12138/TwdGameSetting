@@ -10,6 +10,7 @@
     <string name="android_version">Phiên bản Android</string>
     <string name="device_code">Tên thiết bị</string>
     <string name="software_version">Phiên bản phần mềm</string>
+    <string name="resolution">Độ phân giải</string>
     <string name="language_select">Chọn ngôn ngữ</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -139,4 +140,7 @@
     <string name="time_zone_Fiji">Fiji</string>
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madrid</string>
+    <string name="game_version">Phiên bản Game</string>
+    <string name="sys_version">Phiên bản hệ thống</string>
+    <string name="displayid">Display Id</string>
 </resources>
