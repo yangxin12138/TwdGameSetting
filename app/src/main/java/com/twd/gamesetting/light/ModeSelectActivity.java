@@ -54,9 +54,6 @@ public class ModeSelectActivity extends AppCompatActivity {
                 setModeValue(position);
                 finish();
             });
-
-            // 有些遥控器用 DPAD_CENTER 选中，有些用 ENTER；clickable + focusable 后
-            // 系统会自动把 DPAD_CENTER 转成 click，这里不用额外监听。
             itemViews[i] = item;
             llModeContainer.addView(item);
         }
@@ -76,7 +73,7 @@ public class ModeSelectActivity extends AppCompatActivity {
 
         sv.measure(widthSpec, heightSpec);
         sv.layout(0, 0, sv.getMeasuredWidth(), sv.getMeasuredHeight());
-
+        findViewById(R.id.light_btn_back_mode).setOnClickListener(v -> finish());
         target.requestFocus();
         centerItemInScrollView(sv, target);
     }

@@ -30,6 +30,7 @@ public class SpeedSelectActivity extends AppCompatActivity {
         if (kernel==0) tvLow.requestFocus();
         else if (kernel == 1) tvMid.requestFocus();
         else tvHigh.requestFocus();
+        findViewById(R.id.light_btn_back_speed).setOnClickListener(v -> finish());
     }
 
     private void setSpeedValue(int value){

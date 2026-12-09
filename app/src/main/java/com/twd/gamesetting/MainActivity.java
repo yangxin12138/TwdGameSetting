@@ -117,7 +117,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // 截图2报错是因为没有 updateCurrentLanguage() 和 readCurrentBrightness() 的实现
         updateCurrentLanguage();
         readCurrentBrightness();
 

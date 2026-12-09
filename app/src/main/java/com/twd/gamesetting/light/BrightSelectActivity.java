@@ -32,6 +32,7 @@ public class BrightSelectActivity extends AppCompatActivity {
         if (kernel == 50) tvLow.requestFocus();
         else if (kernel == 125) tvMid.requestFocus();
         else tvHigh.requestFocus();
+        findViewById(R.id.light_btn_back_bright).setOnClickListener(v -> finish());
     }
 
     private void selectBright(int value) {
