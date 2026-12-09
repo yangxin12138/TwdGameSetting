@@ -111,6 +111,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         listView.requestFocus();
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
     }
 
     @Override

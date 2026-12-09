@@ -69,6 +69,7 @@ public class AboutActivity extends AppCompatActivity {
                 showFactoryDialog();
             }
         });
+        findViewById(R.id.about_btn_back).setOnClickListener(v -> finish());
     }
 
     @SuppressLint("MissingSuperCall")

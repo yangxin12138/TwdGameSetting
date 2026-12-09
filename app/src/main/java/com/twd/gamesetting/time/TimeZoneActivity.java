@@ -91,7 +91,7 @@ public class TimeZoneActivity extends AppCompatActivity {
             setResult(RESULT_OK, result);
             finish();
         });
-
+        findViewById(R.id.timezone_btn_back).setOnClickListener(v -> finish());
         listView.requestFocus();
     }
 

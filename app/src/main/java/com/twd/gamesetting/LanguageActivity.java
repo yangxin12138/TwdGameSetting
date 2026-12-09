@@ -147,6 +147,8 @@ public class LanguageActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
+
+        findViewById(R.id.language_btn_back).setOnClickListener(v -> finish());
     }
 
     class LanguageItemAdapter extends ArrayAdapter<LanguageBean> {

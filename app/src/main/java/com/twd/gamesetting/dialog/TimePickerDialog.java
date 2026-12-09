@@ -9,6 +9,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.TextView;
 import android.widget.TimePicker;
 
 import androidx.annotation.NonNull;
@@ -28,7 +29,7 @@ import java.util.Locale;
  * @Description:
  * @time: Create in 15:10 2024/6/21
  */
-public class TimePickerDialog extends Dialog implements View.OnClickListener, View.OnFocusChangeListener{
+public class TimePickerDialog extends Dialog implements  View.OnFocusChangeListener{
     String selectTime;
     private TimePicker timePicker;
     private Context mContext;
@@ -74,6 +75,41 @@ public class TimePickerDialog extends Dialog implements View.OnClickListener, Vi
         View minuteView = timePicker.findViewById(Resources.getSystem().getIdentifier("minute", "id", "android"));
         View amPmView = timePicker.findViewById(Resources.getSystem().getIdentifier("amPm", "id", "android"));
         timePicker.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        TextView btnCancel = findViewById(R.id.btn_cancel);
+        TextView btnConfirm = findViewById(R.id.btn_confirm);
+
+        btnCancel.setNextFocusRightId(R.id.btn_confirm);
+        btnConfirm.setNextFocusLeftId(R.id.btn_cancel);
+        btnCancel.setNextFocusUpId(R.id.timePicker);
+        btnConfirm.setNextFocusUpId(R.id.timePicker);
+
+        View.OnFocusChangeListener buttonFocusListener = (v, hasFocus) -> {
+            // 无论是物理聚焦还是选中，都统一设置 selected 状态
+            v.setSelected(hasFocus);
+        };
+        btnCancel.setOnFocusChangeListener(buttonFocusListener);
+        btnConfirm.setOnFocusChangeListener(buttonFocusListener);
+
+
+        btnCancel.setOnClickListener(v -> {
+            btnCancel.setSelected(true);
+            btnConfirm.setSelected(false);
+            dismiss();
+        });
+
+        btnConfirm.setOnClickListener(v -> {
+            btnConfirm.setSelected(true);
+            btnCancel.setSelected(false);
+
+            if (timeSelectedInterface != null) {
+                timeSelectedInterface.onTimeSelected(selectTime);
+            }
+            dismiss();
+        });
+        btnConfirm.requestFocus();
+        btnConfirm.setSelected(true);
+        btnCancel.setSelected(false);
+
         initSelectTime();
         timePicker.setOnTimeChangedListener(new TimePicker.OnTimeChangedListener() {
             @Override
@@ -102,13 +138,6 @@ public class TimePickerDialog extends Dialog implements View.OnClickListener, Vi
                 }
             }
         });
-        timePicker.post(new Runnable() {
-            @Override
-            public void run() {
-                timePicker.requestFocus();
-            }
-        });
-        hourView.setOnClickListener(this); minuteView.setOnClickListener(this); amPmView.setOnClickListener(this);
         hourView.setOnFocusChangeListener(this); minuteView.setOnFocusChangeListener(this); amPmView.setOnFocusChangeListener(this);
     }
 
@@ -129,17 +158,6 @@ public class TimePickerDialog extends Dialog implements View.OnClickListener, Vi
         Log.i(TAG, "initSelectTime: 初始时间 = " + selectTime);
     }
 
-    @Override
-    public void onClick(View v) {
-        Log.i(TAG, "onClick: selectTime = " + selectTime);
-        if (timeSelectedInterface != null) {
-            timeSelectedInterface.onTimeSelected(selectTime);
-        }
-        dismiss();
-        Intent restartIntent = new Intent(mContext.getApplicationContext(), TimeActivity.class);
-        restartIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        mContext.startActivity(restartIntent);
-    }
 
     @Override
     public void onFocusChange(View v, boolean hasFocus) {

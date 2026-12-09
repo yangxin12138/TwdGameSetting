@@ -77,6 +77,7 @@ public class TimeActivity extends AppCompatActivity implements View.OnClickListe
         registerTimeChangeReceiver();
         initView();
         updateTimeRunnable.run();
+        findViewById(R.id.time_btn_back).setOnClickListener(v -> finish());
     }
 
     private void initView(){
@@ -212,24 +213,41 @@ public class TimeActivity extends AppCompatActivity implements View.OnClickListe
         try {
             java.text.DateFormat dateParser = getSystemLocaleDateFormatter(mCurrentTimeZone);
             java.util.Date parsedDate = dateParser.parse(time);
-            if(parsedDate == null){
+            if (parsedDate == null) {
                 Log.e(TAG, "onDateSelected:日期解析失败");
                 return;
             }
-            Calendar calendar =  Calendar.getInstance();
-            calendar.setTimeZone(mCurrentTimeZone);
-            calendar.setTime(parsedDate);
 
-            long when = calendar.getTimeInMillis();
+            // 1. 获取刚刚选中的日期（年、月、日）
+            Calendar newCalendar = Calendar.getInstance();
+            newCalendar.setTimeZone(mCurrentTimeZone);
+            newCalendar.setTime(parsedDate);
+
+            // 2. 获取系统当前的完整时间（包含时分秒）
+            Calendar currentCalendar = Calendar.getInstance();
+            currentCalendar.setTimeZone(mCurrentTimeZone);
+
+            // 3. 核心修复：把当前的“时、分、秒”赋值给选中的“新日期”
+            newCalendar.set(Calendar.HOUR_OF_DAY, currentCalendar.get(Calendar.HOUR_OF_DAY));
+            newCalendar.set(Calendar.MINUTE, currentCalendar.get(Calendar.MINUTE));
+            newCalendar.set(Calendar.SECOND, currentCalendar.get(Calendar.SECOND));
+            newCalendar.set(Calendar.MILLISECOND, currentCalendar.get(Calendar.MILLISECOND));
+
+            long when = newCalendar.getTimeInMillis();
+
+            // 4. 写入系统时间
             AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             if (alarmManager != null) {
                 alarmManager.setTime(when);
-                Log.i(TAG, "onDateSelected: 手动设置日期成功 → " + time);
+                Log.i(TAG, "onDateSelected: 手动设置日期成功 → " + newCalendar.getTime().toString());
             }
             mManualSetTimeMillis = when;
-            String formattedDate = dateParser.format(calendar.getTime());
+
+            // 5. 立即刷新 UI（不需要重启 Activity）
+            String formattedDate = dateParser.format(newCalendar.getTime());
             tv_date_summary.setText(formattedDate);
-        }catch (Exception e) {
+
+        } catch (Exception e) {
             Log.e(TAG, "onDateSelected: 设置日期异常", e);
         }
     }

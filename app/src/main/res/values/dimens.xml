@@ -8,9 +8,15 @@
     <dimen name="deviceinfo_code_marginTop">10dp</dimen>
 
     <dimen name="item_height">65dp</dimen>
-    <dimen name="language_item_height">550dp</dimen>
+    <dimen name="language_item_height">500dp</dimen>
     <dimen name="about_item_marginTop">20dp</dimen>
     <dimen name="time_dialog_text_size">13sp</dimen>
+
+    <dimen name="bottom_marginTop">30dp</dimen>
+    <dimen name="bottom_iv_width">40dp</dimen>
+    <dimen name="bottom_tv_marginStart">5dp</dimen>
+    <dimen name="bottom_iv_marginStart">10dp</dimen>
+    <dimen name="bottom_tv_size">25sp</dimen>
 
     <dimen name="timezone_dialog_list_width">600dp</dimen>
     <dimen name="timezone_dialog_padding">13dp</dimen>
