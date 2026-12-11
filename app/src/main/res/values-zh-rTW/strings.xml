@@ -7,7 +7,8 @@
     <string name="about_title">設備資訊</string>
     <string name="android_version">安卓版本</string>
     <string name="device_code">設備名稱</string>
-    <string name="software_version">軟體號</string>
+    <string name="software_version">軟體版本</string>
+    <string name="resolution">解析度</string>
     <string name="language_select">語言選擇</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">東加塔布</string>
     <string name="time_zone_Madrid">西班牙馬德里</string>
     <string name="time_desktop_display_title">主畫面時間顯示</string>
+    <string name="game_version">遊戲版本</string>
+    <string name="sys_version">系統版本</string>
+    <string name="displayid">Display Id</string>
 </resources>

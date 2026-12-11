@@ -10,6 +10,7 @@
     <string name="android_version">AndroidVersion</string>
     <string name="device_code">Pavadinimas įrenginiui</string>
     <string name="software_version">Programos versija</string>
+    <string name="resolution">Raiškė</string>
     <string name="language_select">Pasirinkta kalba</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madridas</string>
     <string name="time_desktop_display_title">Pagrindinis ekranas Laiko rodyklė</string>
+    <string name="game_version">Žaidimo versija</string>
+    <string name="sys_version">Sistemos versija</string>
+    <string name="displayid">Display Id</string>
 </resources>

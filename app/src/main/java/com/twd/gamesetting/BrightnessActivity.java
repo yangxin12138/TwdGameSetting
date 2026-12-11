@@ -24,7 +24,7 @@ public class BrightnessActivity extends AppCompatActivity {
     private final int MIN_BRIGHT = 10;
     private final int MAX_BRIGHT = 100;
     private final int STEP = 10;
-
+    int lastClickedPos = -1;
     private static final String[] BRIGHTNESS_PERCENT = {
             "10%", "20%", "30%", "40%", "50%",
             "60%", "70%", "80%", "90%", "100%"
@@ -55,8 +55,15 @@ public class BrightnessActivity extends AppCompatActivity {
 
         // OK 键确认选择
         lvBrightness.setOnItemClickListener((parent, view, position, id) -> {
+            // 核心：鼠标点击后，手动更新 Adapter 的选中项，并刷新列表让白框出现
+            adapter.setFocusedItem(position);
+            adapter.notifyDataSetChanged();
+
+            // 执行亮度修改
             setBrightness(BRIGHTNESS_VALUES[position]);
-            Log.d("yangxin", "onCreate: 亮度调节点击OK键");
+            Log.d("yangxin", "鼠标/触屏点击确认亮度: " + BRIGHTNESS_VALUES[position]);
+
+            // 直接完成
             finish();
         });
 
@@ -83,6 +90,9 @@ public class BrightnessActivity extends AppCompatActivity {
                     View child = parent.getChildAt(i);
                     int childPos = parent.getPositionForView(child);
                     child.setSelected(childPos == position);
+
+                    adapter.setFocusedItem(position);
+                    adapter.notifyDataSetChanged();
                 }
             }
 
@@ -90,6 +100,8 @@ public class BrightnessActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
+
+        findViewById(R.id.brightness_btn_back).setOnClickListener(v -> finish());
     }
 
     /** 读取系统亮度并转成百分比，限制到 10~100 */
@@ -147,9 +159,8 @@ public class BrightnessActivity extends AppCompatActivity {
 
             TextView tvName = itemView.findViewById(R.id.tv_name);
             tvName.setText(getItem(position));
-            tvName.setTextColor(context.getResources().getColor(R.color.tv_normal));
 
-            itemView.setSelected(position == lvBrightness.getSelectedItemPosition());
+            itemView.setSelected(position == focusedItem);
 
             return itemView;
         }

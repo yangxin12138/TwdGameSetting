@@ -10,11 +10,16 @@
     <string name="android_version">AndroidVersion</string>
     <string name="device_code">DeviceName</string>
     <string name="software_version">SoftwareVersion</string>
+    <string name="game_version">GameVersion</string>
+    <string name="sys_version">SystemVersion</string>
+    <string name="resolution">Resolution</string>
+    <string name="displayid">Display Id</string>
     <string name="language_select">Language Select</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
     <string name="status_on">On</string>
     <string name="status_off">Off</string>
+    <string name="bt_back">Back</string>
 
     <string name="factory_button">Factory Reset</string>
     <string name="factory_dialog_title">Restoring factory settings will clear all data and then restart.</string>

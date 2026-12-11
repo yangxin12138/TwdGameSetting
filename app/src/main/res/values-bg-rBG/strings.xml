@@ -10,6 +10,7 @@
     <string name="android_version">Версия за Android</string>
     <string name="device_code">Име на устройството</string>
     <string name="software_version">Програмен софтвер версия</string>
+    <string name="resolution">Решение</string>
     <string name="language_select">Избор на език</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">Тонгатапу</string>
     <string name="time_zone_Madrid">Мадрид</string>
     <string name="time_desktop_display_title">HomeScreen TimeDisplay</string>
+    <string name="game_version">Версия на играта</string>
+    <string name="sys_version">версия на системата</string>
+    <string name="displayid">Display Id</string>
 </resources>

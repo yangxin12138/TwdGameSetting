@@ -37,44 +37,40 @@
 
         <!-- 2. 设备号 -->
         <!-- 设备编号 -->
+        <!-- 软件版本号 -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_marginTop="@dimen/about_item_marginTop">
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="50dp"
+                android:layoutDirection="ltr"
                 android:text="@string/device_code"
                 android:textColor="@color/white"
-                android:textSize="24sp"
-                android:layoutDirection="ltr"
-                android:textDirection="ltr"/>
-
-            <!-- 中间占位View，撑开剩余空间 -->
-            <View
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"/>
+                android:textDirection="ltr"
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/tv_device_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="24sp"
+                android:layout_marginStart="50dp"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/info_text"
+                android:textSize="20sp"
                 tools:text="TWD-GAME-001" />
+
         </LinearLayout>
 
-        <!-- 软件版本号 -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:layout_marginTop="@dimen/about_item_marginTop">
 
             <TextView
@@ -87,56 +83,53 @@
                 android:layoutDirection="ltr"
                 android:textDirection="ltr"/>
 
-            <!-- 中间占位View，撑开剩余空间 -->
-            <View
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"/>
-
             <TextView
                 android:id="@+id/tv_software_version"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="24sp"
-                tools:text="V1.0.0" />
+                android:textColor="@color/info_text"
+                android:layout_marginStart="50dp"
+                android:layout_marginTop="10dp"
+                android:textSize="20sp"
+                tools:text="V1.0.000000000000000000000000" />
+
         </LinearLayout>
 
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:layout_marginTop="@dimen/about_item_marginTop">
 
             <TextView
-                android:layout_width="0dp"
-                android:layout_weight="1"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="50dp"
                 android:text="@string/wifi_mac"
                 android:textColor="@color/white"
                 android:textSize="24sp" />
-
             <TextView
                 android:id="@+id/tv_wifi_mac"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="24sp"
+                android:textColor="@color/info_text"
+                android:layout_marginStart="50dp"
+                android:layout_marginTop="10dp"
+                android:textSize="20sp"
                 tools:text="00:08:22:BD:3C:5A" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/about_item_marginTop"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="50dp"
                 android:layout_weight="1"
@@ -148,8 +141,10 @@
                 android:id="@+id/tv_bluetooth_mac"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="24sp"
+                android:textColor="@color/info_text"
+                android:layout_marginStart="50dp"
+                android:layout_marginTop="10dp"
+                android:textSize="20sp"
                 tools:text="00.00.01.01" />
         </LinearLayout>
 
@@ -169,5 +164,33 @@
             android:gravity="center"
             android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_option_selector"/>
+    </LinearLayout>
+    <!-- 返回按钮 -->
+    <LinearLayout
+        android:id="@+id/about_btn_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="false"
+        android:padding="8dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <ImageView
+            android:layout_width="@dimen/bottom_iv_width"
+            android:layout_height="@dimen/bottom_iv_width"
+            android:src="@drawable/tip_back"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bt_back"
+            android:layout_marginStart="@dimen/bottom_tv_marginStart"
+            android:textColor="@color/white"
+            android:textSize="@dimen/bottom_tv_size"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

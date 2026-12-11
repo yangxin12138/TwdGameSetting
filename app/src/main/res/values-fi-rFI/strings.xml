@@ -10,6 +10,7 @@
     <string name="android_version">AndroidVersio</string>
     <string name="device_code">Laitekoko</string>
     <string name="software_version">Ohjelmistoversio</string>
+    <string name="resolution">lukutarkkuus</string>
     <string name="language_select">Kieli valinta</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madridissa</string>
     <string name="time_desktop_display_title">Pääruudun aikakäyttö</string>
+    <string name="game_version">Peli-versio</string>
+    <string name="sys_version">Järjestelmäversio</string>
+    <string name="displayid">Display Id</string>
 </resources>

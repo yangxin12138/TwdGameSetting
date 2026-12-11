@@ -10,6 +10,7 @@
     <string name="android_version">Wersja Android</string>
     <string name="device_code">Nazwa urządzenia</string>
     <string name="software_version">Wersja oprogramowania</string>
+    <string name="resolution">Rozdzielczość</string>
     <string name="language_select">Wybór języka</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madryt</string>
     <string name="time_desktop_display_title">Ekran główny Wyświetlanie czasu</string>
+    <string name="game_version">Wersja gry</string>
+    <string name="sys_version">Wersja systemu</string>
+    <string name="displayid">Display Id</string>
 </resources>

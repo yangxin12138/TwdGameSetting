@@ -111,12 +111,12 @@ public class MainActivity extends AppCompatActivity {
         });
 
         listView.requestFocus();
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // 截图2报错是因为没有 updateCurrentLanguage() 和 readCurrentBrightness() 的实现
         updateCurrentLanguage();
         readCurrentBrightness();
 
@@ -201,6 +201,9 @@ public class MainActivity extends AppCompatActivity {
         // 若需要动态处理，需要遍历 items 更改 visible 并重建列表。
     }
 
+    // ==========================================
+    // 副标题更新方法
+    // ==========================================
 
     private void updateLanguageSubTitle() {
         Locale currentLocale = getResources().getConfiguration().locale;
@@ -260,6 +263,7 @@ public class MainActivity extends AppCompatActivity {
         else if (code.equals("it_IT")) return "Italiano";
         else if (code.equals("iw_IL")) return "Hebrew";
         else if (code.equals("lt_LT")) return "Lietuvių";
+        else if (code.equals("lv_LT")) return "Latviski";
         else if (code.equals("ms_MY")) return "Bahasa Melayu";
         else if (code.equals("nb_NO")) return "Norsk bokmål";
         else if (code.equals("nl_NL")) return "Nederlands";

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 选中 或 聚焦状态：蓝色文字 -->
+    <item android:state_selected="true" android:color="#007BFF" />
+    <item android:state_focused="true" android:color="#007BFF" />
+
+    <!-- 未选中默认状态：白色文字 -->
+    <item android:color="#FFFFFF" />
+</selector>

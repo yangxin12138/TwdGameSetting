@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 选中 或 聚焦状态：白底、蓝边框、稍微带点圆角 -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" /> <!-- 白色背景 -->
+            <stroke android:width="3dp" android:color="#007BFF" /> <!-- 蓝色边框 -->
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <stroke android:width="3dp" android:color="#007BFF" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+
+    <!-- 未选中默认状态：蓝底、无边框 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#007BFF" /> <!-- 蓝色背景 -->
+            <stroke android:width="0dp" android:color="@android:color/transparent" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>

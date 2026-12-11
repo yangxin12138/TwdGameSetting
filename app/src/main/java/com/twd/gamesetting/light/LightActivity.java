@@ -94,6 +94,7 @@ public class LightActivity extends AppCompatActivity {
                     MODE_BREATH_COLORCIRCLE, MODE_rotating_COLORCIRCLE
             };
         initView();
+        findViewById(R.id.light_btn_back_index).setOnClickListener(v -> finish());
     }
 
     private void initView(){

@@ -8,7 +8,7 @@
     android:paddingTop="@dimen/index_paddingBottom"
     android:paddingEnd="80dp"
     android:paddingStart="80dp"
-    android:paddingBottom="@dimen/index_paddingBottom"
+    android:paddingBottom="8dp"
     android:orientation="vertical"
     tools:context=".time.TimeActivity">
     <TextView
@@ -219,7 +219,6 @@
             android:textColor="@drawable/text_color_selector"
             android:text="GMT +8:00000000000000"/>
     </LinearLayout>
-
     <LinearLayout
         android:id="@+id/ll_time_display_item"
         android:layout_width="match_parent"
@@ -258,5 +257,39 @@
             android:textSize="26sp"
             android:textColor="@drawable/text_color_selector"
             android:text="开启"/>
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end|center_vertical">
+
+        <LinearLayout
+            android:id="@+id/time_btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="false"
+            android:padding="8dp">
+
+            <ImageView
+                android:layout_width="@dimen/bottom_iv_width"
+                android:layout_height="@dimen/bottom_iv_width"
+                android:src="@drawable/tip_back"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bt_back"
+                android:layout_marginStart="@dimen/bottom_tv_marginStart"
+                android:textColor="@color/white"
+                android:textSize="@dimen/bottom_tv_size"/>
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

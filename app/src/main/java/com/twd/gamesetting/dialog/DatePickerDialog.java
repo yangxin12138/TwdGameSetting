@@ -2,7 +2,6 @@ package com.twd.gamesetting.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -10,29 +9,24 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.DatePicker;
 import android.widget.NumberPicker;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
 import com.twd.gamesetting.R;
 import com.twd.gamesetting.interfaces.DateSelectedInterface;
 import com.twd.gamesetting.utils.DateTimeUtils;
-import com.twd.gamesetting.time.TimeActivity;
 
 import java.util.Calendar;
 import java.util.Locale;
 
 import android.text.format.DateFormat;
 
-/**
- * @Author:Yangxin
- * @Description:
- * @time: Create in 15:04 2024/6/21
- */
-public class DatePickerDialog extends Dialog implements View.OnClickListener, View.OnFocusChangeListener{
+public class DatePickerDialog extends Dialog implements View.OnFocusChangeListener {
+
     String selectDate;
     private DatePicker datePicker;
     private Context mContext;
-    private DateTimeUtils utils;
     private final static String TAG = "DatePickerDialog";
     private DateSelectedInterface dateSelectedInterface;
     private String[] chineseMonths = {"一月", "二月", "三月", "四月", "五月", "六月",
@@ -51,7 +45,6 @@ public class DatePickerDialog extends Dialog implements View.OnClickListener, Vi
 
     private void initMonthDisplayValues() {
         Locale currentLocale = mContext.getResources().getConfiguration().locale;
-        // 判断系统语言（兼容不同Locale写法）
         if (Locale.CHINESE.getLanguage().equals(currentLocale.getLanguage())) {
             currentMonthDisplayValues = chineseMonths;
         } else {
@@ -65,29 +58,29 @@ public class DatePickerDialog extends Dialog implements View.OnClickListener, Vi
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dialog_date_picker);
-        if (getWindow() != null) {getWindow().setLayout((int) (mContext.getResources().getDisplayMetrics().widthPixels * 0.5), ViewGroup.LayoutParams.WRAP_CONTENT);}
+        if (getWindow() != null) {
+            getWindow().setLayout((int) (mContext.getResources().getDisplayMetrics().widthPixels * 0.5), ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+
         datePicker = findViewById(R.id.datePicker);
-        utils = new DateTimeUtils(mContext);
         datePicker.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
         datePicker.setFocusable(false); // 父控件不抢占焦点
+
         // 设置最早可选日期为2010年1月1日
         Calendar calendarMin = Calendar.getInstance();
-        calendarMin.set(2010,Calendar.JANUARY,1);
-        long minDate = calendarMin.getTimeInMillis();
-        datePicker.setMinDate(minDate);
+        calendarMin.set(2010, Calendar.JANUARY, 1);
+        datePicker.setMinDate(calendarMin.getTimeInMillis());
 
-        //设置最晚可选日期为2070年12月31日
+        // 设置最晚可选日期为2070年12月31日
         Calendar calendarMax = Calendar.getInstance();
-        calendarMax.set(2070,Calendar.DECEMBER,31);
-        long maxDate = calendarMax.getTimeInMillis();
-        datePicker.setMaxDate(maxDate);
+        calendarMax.set(2070, Calendar.DECEMBER, 31);
+        datePicker.setMaxDate(calendarMax.getTimeInMillis());
 
-        // 获取DatePicker的年、月、日NumberPicker（核心：提前获取并固定月份显示）
+        // 获取DatePicker的年、月、日NumberPicker
         NumberPicker yearPicker = null;
         NumberPicker monthPicker = null;
         NumberPicker dayPicker = null;
         try {
-            // 兼容不同Android版本的DatePicker布局
             ViewGroup firstChild = (ViewGroup) datePicker.getChildAt(0);
             ViewGroup secondChild = (ViewGroup) firstChild.getChildAt(0);
             NumberPicker yearPickerTmp = (NumberPicker) secondChild.getChildAt(0);
@@ -102,113 +95,100 @@ public class DatePickerDialog extends Dialog implements View.OnClickListener, Vi
                 pattern = "yyyyMMdd";
                 Log.e(TAG, "读取日期模板失败", e);
             }
-            Log.i(TAG, "日期pattern = " + pattern);
 
-            // 根据日期模板自动调整顺序，不再硬编码Locale
+            // 根据日期模板自动调整顺序
             if (pattern.startsWith("M")) {
-                // MM/dd/yyyy 月/日/年
                 monthPicker = yearPickerTmp;
                 dayPicker = monthPickerTmp;
                 yearPicker = dayPickerTmp;
-                Log.i(TAG, "onCreate: 美式格式 月/日/年");
             } else if (pattern.startsWith("d")) {
-                // dd/MM/yyyy 日/月/年
                 dayPicker = yearPickerTmp;
                 monthPicker = monthPickerTmp;
                 yearPicker = dayPickerTmp;
-                Log.i(TAG, "onCreate: 英式格式 日/月/年");
             } else {
-                // yyyy/MM/dd 年/月/日
                 yearPicker = yearPickerTmp;
                 monthPicker = monthPickerTmp;
                 dayPicker = dayPickerTmp;
-                Log.i(TAG, "onCreate: 年/月/日");
             }
 
-            // 核心修复2：固定月份选择器的显示值，禁用系统自动格式化
+            // 固定月份选择器的显示值
             if (monthPicker != null) {
-                // 1. 先清空系统默认的显示值
                 monthPicker.setDisplayedValues(null);
-                // 2. 设置自定义月份数组（中文/英文）
                 monthPicker.setDisplayedValues(currentMonthDisplayValues);
-                // 3. 强制设置月份范围（0-11 对应1-12月）
                 monthPicker.setMinValue(0);
                 monthPicker.setMaxValue(11);
-                // 4. 禁用系统自动包装，防止还原
                 monthPicker.setWrapSelectorWheel(true);
-                // 5. 强制刷新显示（核心：解决初始显示数字的问题）
-                monthPicker.setValue(datePicker.getMonth()); // 设为当前月份
-                monthPicker.invalidate(); // 刷新视图
+                monthPicker.setValue(datePicker.getMonth());
+                monthPicker.invalidate();
                 NumberPicker finalMonthPicker1 = monthPicker;
-                monthPicker.post(() -> {
-                    // 延迟刷新，确保生效
-                    finalMonthPicker1.setDisplayedValues(currentMonthDisplayValues);
-                });
+                monthPicker.post(() -> finalMonthPicker1.setDisplayedValues(currentMonthDisplayValues));
             }
         } catch (Exception e) {
             Log.e(TAG, "获取NumberPicker失败", e);
         }
 
-
         Calendar calendar = Calendar.getInstance();
         int year = calendar.get(Calendar.YEAR);
-        int month = calendar.get(Calendar.MONTH); // 0-11 对应1-12月
+        int month = calendar.get(Calendar.MONTH);
         int day = calendar.get(Calendar.DAY_OF_MONTH);
 
-        // 初始化DatePicker显示当前日期
         NumberPicker finalMonthPicker = monthPicker;
-        datePicker.init(year, month, day, new DatePicker.OnDateChangedListener() {
-            @Override
-            public void onDateChanged(DatePicker view, int year, int monthOfYear, int dayOfMonth) {
-                selectDate = formatDateByLocale(year, monthOfYear, dayOfMonth);
-                Log.i(TAG, "onDateChanged: 日期是 = " + selectDate);
-                if (finalMonthPicker != null) {
-                    finalMonthPicker.setDisplayedValues(currentMonthDisplayValues);
-                }
+        datePicker.init(year, month, day, (view, year1, monthOfYear, dayOfMonth) -> {
+            selectDate = formatDateByLocale(year1, monthOfYear, dayOfMonth);
+            if (finalMonthPicker != null) {
+                finalMonthPicker.setDisplayedValues(currentMonthDisplayValues);
             }
         });
 
-        // 初始化默认选中日期
-         selectDate = formatDateByLocale(year, month, day);
+        selectDate = formatDateByLocale(year, month, day);
 
-        // 设置点击和焦点监听（增加非空判断，避免空指针）
-        if (yearPicker != null) {
-            yearPicker.setOnClickListener(this);
-            yearPicker.setOnFocusChangeListener(this);
-        }
-        if (monthPicker != null) {
-            monthPicker.setOnClickListener(this);
-            monthPicker.setOnFocusChangeListener(this);
-        }
-        if (dayPicker != null) {
-            dayPicker.setOnClickListener(this);
-            dayPicker.setOnFocusChangeListener(this);
-        }
+        // ===== 按钮初始化与联动逻辑 =====
+        TextView btnCancel = findViewById(R.id.btn_cancel);
+        TextView btnConfirm = findViewById(R.id.btn_confirm);
 
-        // 请求焦点
-        NumberPicker finalMonthPicker2 = monthPicker;
-        datePicker.post(new Runnable() {
-            @Override
-            public void run() {
-                datePicker.requestFocus();
-            }
+        btnCancel.setNextFocusRightId(R.id.btn_confirm);
+        btnConfirm.setNextFocusLeftId(R.id.btn_cancel);
+        btnCancel.setNextFocusUpId(R.id.datePicker);
+        btnConfirm.setNextFocusUpId(R.id.datePicker);
+
+        View.OnFocusChangeListener buttonFocusListener = (v, hasFocus) -> {
+            v.setSelected(hasFocus);
+        };
+        btnCancel.setOnFocusChangeListener(buttonFocusListener);
+        btnConfirm.setOnFocusChangeListener(buttonFocusListener);
+
+        btnCancel.setOnClickListener(v -> {
+            btnCancel.setSelected(true);
+            btnConfirm.setSelected(false);
+            dismiss();
         });
-    }
-    @Override
-    public void onClick(View v) {
-        if (dateSelectedInterface != null){
-            Log.i(TAG, "onClick: selectDate is Empty:"+selectDate.isEmpty());
-            dateSelectedInterface.onDateSelected(selectDate);
-        }
-        dismiss();
+
+        btnConfirm.setOnClickListener(v -> {
+            btnConfirm.setSelected(true);
+            btnCancel.setSelected(false);
+            if (dateSelectedInterface != null) {
+                dateSelectedInterface.onDateSelected(selectDate);
+            }
+            dismiss();
+        });
+
+        // 默认聚焦到确认按钮
+        btnConfirm.requestFocus();
+        btnConfirm.setSelected(true);
+        btnCancel.setSelected(false);
+
+        // 给表盘加上背景高亮监听（物理按键聚焦表盘时用）
+        if (yearPicker != null) yearPicker.setOnFocusChangeListener(this);
+        if (monthPicker != null) monthPicker.setOnFocusChangeListener(this);
+        if (dayPicker != null) dayPicker.setOnFocusChangeListener(this);
     }
 
     @Override
     public void onFocusChange(View v, boolean hasFocus) {
-        if (hasFocus){
+        if (hasFocus) {
             Log.i(TAG, "onFocusChange: 日期聚焦获取焦点");
             v.setBackgroundResource(R.drawable.dialog_item_background);
-        }else {
+        } else {
             v.setBackgroundResource(0);
         }
     }
@@ -216,7 +196,6 @@ public class DatePickerDialog extends Dialog implements View.OnClickListener, Vi
     private String formatDateByLocale(int year, int monthOfYear, int dayOfMonth) {
         Calendar cal = Calendar.getInstance();
         cal.set(year, monthOfYear, dayOfMonth);
-        // 原生API，跟随系统Locale生成对应格式
         java.text.DateFormat df = DateFormat.getDateFormat(mContext);
         return df.format(cal.getTime());
     }

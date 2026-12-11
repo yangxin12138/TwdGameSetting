@@ -8,6 +8,7 @@
     <string name="android_version">Androidバージョン</string>
     <string name="device_code">デバイス名</string>
     <string name="software_version">ソフトウェアバージョン</string>
+    <string name="resolution">解像度</string>
     <string name="language_select">言語選択</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">トンタプー島</string>
     <string name="time_zone_Madrid">マドリード</string>
     <string name="time_desktop_display_title">ホーム画面 時間表示</string>
+    <string name="game_version">ゲームバージョン</string>
+    <string name="sys_version">システムバージョン</string>
+    <string name="displayid">Display Id</string>
 </resources>

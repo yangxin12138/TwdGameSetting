@@ -10,6 +10,7 @@
     <string name="android_version">نسخه اندروید</string>
     <string name="device_code">نام دستگاه</string>
     <string name="software_version">نسخه نرم افزار</string>
+    <string name="resolution">وضوح</string>
     <string name="language_select">انتخاب زبان</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">تونگاتاپو</string>
     <string name="time_zone_Madrid">مادرید</string>
     <string name="time_desktop_display_title">صفحه اصلی نمایش زمان</string>
+    <string name="game_version">نسخه بازی</string>
+    <string name="sys_version">نسخه سیستم</string>
+    <string name="displayid">Display Id</string>
 </resources>

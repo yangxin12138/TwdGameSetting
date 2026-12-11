@@ -10,6 +10,7 @@
     <string name="android_version">Android Versija</string>
     <string name="device_code">Ierīces nosaukums</string>
     <string name="software_version">Programmatūras versija</string>
+    <string name="resolution">šķirtības rādītājs</string>
     <string name="language_select">Valodas izvēle</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madride</string>
     <string name="time_desktop_display_title">Galvenais ekrāns laiks parādās</string>
+    <string name="game_version">Spēla versija</string>
+    <string name="sys_version">Sistēmas versija</string>
+    <string name="displayid">Display Id</string>
 </resources>

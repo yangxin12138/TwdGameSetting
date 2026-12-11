@@ -91,7 +91,7 @@ public class TimeZoneActivity extends AppCompatActivity {
             setResult(RESULT_OK, result);
             finish();
         });
-
+        findViewById(R.id.timezone_btn_back).setOnClickListener(v -> finish());
         listView.requestFocus();
     }
 
@@ -186,9 +186,6 @@ public class TimeZoneActivity extends AppCompatActivity {
                     ivCheck.setVisibility(View.INVISIBLE);
                 }
             }
-
-            tvTimeName.setTextColor(ContextCompat.getColor(context, R.color.tv_normal));
-            tvTimeGMT.setTextColor(ContextCompat.getColor(context, R.color.tv_normal));
             itemView.setSelected(position == listView.getSelectedItemPosition());
             return itemView;
         }

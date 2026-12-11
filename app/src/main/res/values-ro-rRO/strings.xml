@@ -10,6 +10,7 @@
     <string name="android_version">Versiune Android</string>
     <string name="device_code">Numele dispozitivului</string>
     <string name="software_version">Versiunea software</string>
+    <string name="resolution">Rezoluția</string>
     <string name="language_select">Selectare limbă</string>
     <string name="wifi_mac">WiFi Mac</string>
     <string name="bluetooth_mac">Bluetooth Mac</string>
@@ -140,4 +141,7 @@
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madrid</string>
     <string name="time_desktop_display_title">Ecranul principal Afișare orară</string>
+    <string name="game_version">Versiunea Jocului</string>
+    <string name="sys_version">Versiunea sistemului</string>
+    <string name="displayid">Display Id</string>
 </resources>
