@@ -140,7 +140,9 @@
     <string name="time_zone_Fiji">فيجي</string>
     <string name="time_zone_Tongatapu">تونغاتابو</string>
     <string name="time_zone_Madrid">مدريد</string>
+    <string name="time_desktop_display_title">شاشة المنزلعرض الوقت</string>
     <string name="game_version">نسخة اللعبة</string>
     <string name="sys_version">إصدار النظام</string>
     <string name="displayid">Display Id</string>
+    <string name="index_system_update">تحديث النظام</string>
 </resources>

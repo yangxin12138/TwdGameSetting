@@ -140,7 +140,9 @@
     <string name="time_zone_Fiji">斐济</string>
     <string name="time_zone_Tongatapu">东加塔布</string>
     <string name="time_zone_Madrid">西班牙马德里</string>
+    <string name="time_desktop_display_title">主屏幕时间显示</string>
     <string name="game_version">游戏版本</string>
     <string name="sys_version">系统版本</string>
     <string name="displayid">Display Id</string>
+    <string name="index_system_update">系统更新</string>
 </resources>

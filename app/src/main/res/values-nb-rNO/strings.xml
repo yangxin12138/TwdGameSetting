@@ -140,7 +140,9 @@
     <string name="time_zone_Fiji">Fiji</string>
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madrid</string>
+    <string name="time_desktop_display_title">Hovedskjerm Tidsskilt</string>
     <string name="game_version">Spillversjon</string>
     <string name="sys_version">Systemversjon</string>
     <string name="displayid">Display Id</string>
+    <string name="index_system_update">Systemoppdatering</string>
 </resources>

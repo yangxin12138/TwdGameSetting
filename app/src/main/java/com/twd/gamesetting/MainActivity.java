@@ -36,6 +36,7 @@ public class MainActivity extends AppCompatActivity {
     public static final int ACTION_LIGHT    = 6;
     public static final int ACTION_TIME     = 7;
     public static final int ACTION_ABOUT    = 8;
+    public static final int ACTION_UPDATE    = 9;
 
     private ListView listView;
     private SettingItemAdapter adapter;
@@ -141,8 +142,12 @@ public class MainActivity extends AppCompatActivity {
         if (SystemUtils.getProperty("ro.sys.joystick.led", "0").equals("1")) {
             items.add(new SettingItem(SettingItem.TYPE_NORMAL, R.string.light, ACTION_LIGHT));
         }
+
         items.add(new SettingItem(SettingItem.TYPE_NORMAL, R.string.time_setting,   ACTION_TIME));
         items.add(new SettingItem(SettingItem.TYPE_NORMAL, R.string.index_About,    ACTION_ABOUT));
+        if (SystemUtils.getProperty("ro.sys.ota.update", "0").equals("1")) {
+            items.add(new SettingItem(SettingItem.TYPE_NORMAL, R.string.index_system_update,    ACTION_UPDATE));
+        }
     }
 
     /**
@@ -188,6 +193,13 @@ public class MainActivity extends AppCompatActivity {
             case ACTION_BRIGHT:
                  intent = new Intent(this, BrightnessActivity.class);
                  startActivity(intent);
+                break;
+            case ACTION_UPDATE:
+                intent = new Intent();
+                intent.setComponent(new ComponentName("com.adups.fota",
+                        "com.adups.fota.GoogleOtaClient"));
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
                 break;
         }
     }

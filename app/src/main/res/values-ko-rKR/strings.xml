@@ -140,7 +140,9 @@
     <string name="time_zone_Fiji">피지</string>
     <string name="time_zone_Tongatapu">통가타푸</string>
     <string name="time_zone_Madrid">마드리드</string>
+    <string name="time_desktop_display_title">메인 화면 시간 표시</string>
     <string name="game_version">게임 버전</string>
     <string name="sys_version">시스템 버전</string>
     <string name="displayid">Display Id</string>
+    <string name="index_system_update">시스템 업데이트</string>
 </resources>

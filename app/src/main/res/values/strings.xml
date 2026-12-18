@@ -6,6 +6,7 @@
     <string name="index_Wifi">Wifi</string>
     <string name="index_Bluetooth">Bluetooth</string>
     <string name="index_About">About</string>
+    <string name="index_system_update">System Update</string>
     <string name="about_title">DeviceInfo</string>
     <string name="android_version">AndroidVersion</string>
     <string name="device_code">DeviceName</string>
@@ -148,4 +149,5 @@
     <string name="time_zone_Fiji">Fiji</string>
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madrid</string>
+    <string name="time_desktop_display_title">HomeScreen TimeDisplay</string>
 </resources>

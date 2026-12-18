@@ -140,7 +140,9 @@
     <string name="time_zone_Fiji">Fidžis</string>
     <string name="time_zone_Tongatapu">Tongatapu</string>
     <string name="time_zone_Madrid">Madridas</string>
+    <string name="time_desktop_display_title">Pagrindinis ekranas Laiko rodyklė</string>
     <string name="game_version">Žaidimo versija</string>
     <string name="sys_version">Sistemos versija</string>
     <string name="displayid">Display Id</string>
+    <string name="index_system_update">Sistemos atnaujinimas</string>
 </resources>

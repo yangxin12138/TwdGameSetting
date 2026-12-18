@@ -140,7 +140,9 @@
     <string name="time_zone_Fiji">פיג\'י</string>
     <string name="time_zone_Tongatapu">טונגטפו</string>
     <string name="time_zone_Madrid">מדריד</string>
+    <string name="time_desktop_display_title">תצוגת זמן במסך הבית</string>
     <string name="game_version">גרסת המשחק</string>
     <string name="sys_version">גרסה של המערכת</string>
     <string name="displayid">Display Id</string>
+    <string name="index_system_update">עדכון מערכת</string>
 </resources>

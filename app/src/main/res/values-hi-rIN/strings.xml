@@ -140,7 +140,9 @@
     <string name="time_zone_Fiji">फ़िजी</string>
     <string name="time_zone_Tongatapu">टॉन्गाटापु</string>
     <string name="time_zone_Madrid">मैड्रिड</string>
+    <string name="time_desktop_display_title">मुख्य स्क्रीन पर समय प्रदर्शन</string>
     <string name="game_version">गेम संस्करण</string>
     <string name="sys_version">सिस्टम संस्करण</string>
     <string name="displayid">Display Id</string>
+    <string name="index_system_update">सिस्टम अद्यतन</string>
 </resources>
